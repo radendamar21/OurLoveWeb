@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  background: pink;
+  font-family: "Comic Sans MS", cursive;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.container,
+.card {
+  background: #ffe6f2;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin: auto;
+  margin-top: 100px;
+}
+
+h1 {
+  color: #ff3385;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #ff4d88;
+  color: white;
+}
+
+.yes:hover {
+  transform: scale(1.1);
+}
+
+.no {
+  background: #ccc;
+  position: absolute;
+}
+
+.button-area {
+  margin-top: 30px;
+  position: relative;
+  height: 150px;
+}
+
+input {
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #ff99cc;
+  width: 100%;
+}
+
+.choices label {
+  display: block;
+  margin: 8px 0;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* penting */
+  z-index: 1;
+}
+
+.btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+#nextBtn {
+  background: linear-gradient(45deg, #ff5fa2, #ff85c1);
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#nextBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 95, 162, 0.5);
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}

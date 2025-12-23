@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love 💖</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: pink;
+        font-family: "Comic Sans MS", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+        z-index: 1;
+      }
+
+      .heart {
+        position: fixed;
+        font-size: 24px;
+        animation: float 6s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-40px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio autoplay loop>
+      <source
+        src="https://cdn.pixabay.com/audio/2023/03/06/audio_6b6c4b1f91.mp3"
+      />
+    </audio>
+
+    <div class="card">
+      <h2>💞 Our Love Date 💞</h2>
+      <p><b>Name:</b> Dessyka Rahman Fitriyani ❤️</p>
+      <p><b>Date:</b> <span id="rDate"></span></p>
+      <p><b>Time:</b> <span id="rTime"></span></p>
+      <p><b>Reason:</b></p>
+      <p id="rReason"></p>
+      <h3>I can’t wait to be with you 🥰</h3>
+    </div>
+
+    <script>
+      document.getElementById("rDate").textContent =
+        localStorage.getItem("date");
+      document.getElementById("rTime").textContent =
+        localStorage.getItem("time");
+      document.getElementById("rReason").textContent =
+        localStorage.getItem("reason");
+
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💖";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.top = Math.random() * window.innerHeight + "px";
+        h.style.animationDuration = 4 + Math.random() * 4 + "s";
+        document.body.appendChild(h);
+      }
+    </script>
+  </body>
+</html>

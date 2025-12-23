@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Dessyka 💖</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: pink;
+        font-family: "Comic Sans MS", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+      }
+
+      button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 10px;
+      }
+
+      #yesBtn {
+        background: #ff5fa2;
+        color: white;
+      }
+
+      #noBtn {
+        background: #ccc;
+        position: absolute;
+      }
+
+      @keyframes fly {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--x), var(--y)) scale(1.5);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2>💖 Dessyka Rahman Fitriyani 💖</h2>
+      <h3>Will you be my girlfriend?</h3>
+
+      <button id="yesBtn">Yes, I want 💕</button>
+      <button id="noBtn">No, leave me alone 😅</button>
+    </div>
+
+    <audio id="clickSound">
+      <source
+        src="https://cdn.pixabay.com/audio/2022/03/15/audio_3b6d3cdb2c.mp3"
+      />
+    </audio>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const sound = document.getElementById("clickSound");
+
+      noBtn.addEventListener("mouseover", () => {
+        noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+        noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+      });
+
+      yesBtn.addEventListener("click", () => {
+        sound.play();
+
+        for (let i = 0; i < 25; i++) {
+          const heart = document.createElement("div");
+          heart.textContent = "❤️";
+          heart.style.position = "fixed";
+          heart.style.left = yesBtn.getBoundingClientRect().left + 50 + "px";
+          heart.style.top = yesBtn.getBoundingClientRect().top + "px";
+          heart.style.fontSize = "22px";
+
+          heart.style.setProperty("--x", Math.random() * 200 - 100 + "px");
+          heart.style.setProperty("--y", -Math.random() * 200 - 100 + "px");
+
+          heart.style.animation = "fly 1.5s ease forwards";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 1500);
+        }
+
+        setTimeout(() => (window.location.href = "date.html"), 1200);
+      });
+    </script>
+  </body>
+</html>

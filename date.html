@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schedule Our Date 💕</title>
+    <style>
+      body {
+        margin: 0;
+        background: pink;
+        font-family: "Comic Sans MS", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 40px 0;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 420px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #ff5fa2;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+      }
+
+      .choices label {
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .btn-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      button {
+        background: linear-gradient(45deg, #ff5fa2, #ff85c1);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>📅 Schedule Our Date</h2>
+
+      <label>Date</label>
+      <input type="date" id="date" />
+
+      <label>Time</label>
+      <input type="time" id="time" />
+
+      <h3>Why do you want to be my girlfriend? 💞</h3>
+
+      <div class="choices">
+        <label
+          ><input
+            type="radio"
+            name="reason"
+            value="Because you always make me smile 😊"
+          />
+          Because you always make me smile 😊</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="reason"
+            value="Because you are kind and caring 💗"
+          />
+          Because you are kind and caring 💗</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="reason"
+            value="Because I feel comfortable with you 🫶"
+          />
+          Because I feel comfortable with you 🫶</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="reason"
+            value="Because the 'No' button keeps running away 😆"
+          />
+          Because the 'No' button keeps running away 😆</label
+        >
+      </div>
+
+      <div class="btn-wrapper">
+        <button id="nextBtn" type="button">Continue 💖</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
